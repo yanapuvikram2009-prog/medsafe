@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSafe — Medication Management & Safety Coordination Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="med%20safe.css" />
+</head>
+
+<body>
+
+  <!-- Animated Ambient Background Glows -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Top Navigation & Role Switcher -->
+  <header class="navbar">
+    <div class="container nav-flex">
+      <a href="homepage.html" class="brand" title="Back to MedSafe Home">
+        <span class="brand-badge">+</span>
+        <div>
+          <strong>Med<span class="brand-accent">Safe</span></strong>
+          <small>Care & Adherence Coordination</small>
+        </div>
+      </a>
+
+      <nav class="sub-nav">
+        <a href="homepage.html">← Home</a>
+        <a href="#alerts-panel">Safety Signals</a>
+        <a href="#schedule-panel">Schedule</a>
+        <a href="#audit-panel">Audit Log</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="role-switcher">
+          <label for="role-select">Active Role:</label>
+          <select id="role-select">
+            <option value="patient">Patient</option>
+            <option value="caregiver">Caregiver</option>
+            <option value="clinician">Doctor / Clinician</option>
+          </select>
+        </div>
+
+        <div class="profile-corner" id="dashboard-profile-corner" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clinical Decision Support Disclaimer Banner -->
+  <div class="disclaimer-bar">
+    <div class="container">
+      <strong>Safety & Clinical Governance Notice:</strong> MedSafe identifies potential duplicate records, refill
+      needs, and missed-dose escalations as <u>decision support only</u>. Never alter dosages without consulting a
+      licensed doctor or pharmacist.
+    </div>
+  </div>
+
+  <main class="container main-grid">
+    <div id="server-feedback" class="server-feedback" role="alert" hidden></div>
+
+    <!-- KPI Summary Row -->
+    <section class="kpi-row">
+      <div class="kpi-card">
+        <span class="kpi-label">Adherence Rate</span>
+        <h2 id="kpi-adherence">100%</h2>
+        <small id="kpi-adherence-sub">0 of 0 scheduled doses logged</small>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Active Prescriptions</span>
+        <h2 id="kpi-active">0</h2>
+        <small>Coordinated across providers</small>
+      </div>
+      <div class="kpi-card warning-border">
+        <span class="kpi-label">Safety & Refill Signals</span>
+        <h2 id="kpi-alerts">0</h2>
+        <small>Requires professional or caregiver review</small>
+      </div>
+    </section>
+
+    <section class="panel role-panel" id="patient-doctor-panel" hidden>
+      <div class="panel-header">
+        <h3>Your Doctor</h3>
+        <span class="tag">Private Care Link</span>
+      </div>
+      <p class="panel-intro">Choose the registered doctor who should receive your health concerns and messages.</p>
+      <form id="patient-doctor-form" class="inline-form">
+        <label for="patient-doctor-select">Registered doctor</label>
+        <select id="patient-doctor-select" required>
+          <option value="">Select a doctor</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Save Doctor</button>
+      </form>
+      <p id="patient-doctor-status" class="muted" role="status"></p>
+    </section>
+
+    <section class="panel role-panel" id="linked-patients-panel" hidden>
+      <div class="panel-header">
+        <h3 id="linked-patients-title">Connected Patients</h3>
+        <span class="tag" id="linked-patients-tag">Private Care Links</span>
+      </div>
+      <p class="panel-intro" id="linked-patients-intro">Choose a connected patient to view their prescriptions and private conversation.</p>
+      <label class="field-label" id="linked-patient-label" for="linked-patient-select">Patient</label>
+      <select id="linked-patient-select">
+        <option value="">No patients linked yet</option>
+      </select>
+      <p id="linked-patient-status" class="muted" role="status"></p>
+    </section>
+
+    <section class="panel role-panel" id="caregiver-request-panel" hidden>
+      <div class="panel-header">
+        <h3>Request Patient Access</h3>
+        <span class="tag">Patient approval required</span>
+      </div>
+      <p class="panel-intro">Enter the email address the patient uses for MedSafe+. You will only see their medication schedule after they approve your request.</p>
+      <form id="caregiver-request-form" class="inline-form">
+        <label for="caregiver-patient-email">Patient's registered email</label>
+        <input type="email" id="caregiver-patient-email" maxlength="254" autocomplete="email" required
+          placeholder="patient@example.com" />
+        <button type="submit" class="btn btn-primary">Request Access</button>
+      </form>
+      <p id="caregiver-request-status" class="muted" role="status"></p>
+    </section>
+
+    <section class="panel role-panel" id="patient-caregiver-panel" hidden>
+      <div class="panel-header">
+        <h3>Caregiver Access</h3>
+        <span class="tag">You control access</span>
+      </div>
+      <p class="panel-intro">Approve only people you trust. Approved caregivers can view your medication schedule and report doses; they cannot view your private doctor messages.</p>
+      <div class="access-list-group">
+        <h4>Access requests</h4>
+        <div id="caregiver-access-requests" class="access-list"></div>
+      </div>
+      <div class="access-list-group">
+        <h4>Approved caregivers</h4>
+        <div id="caregiver-linked-list" class="access-list"></div>
+      </div>
+    </section>
+
+    <!-- Automated Risk & Escalation Panel -->
+    <section class="panel" id="alerts-panel">
+      <div class="panel-header">
+        <h3>Safety Signals & Caregiver Escalations</h3>
+        <span class="tag tag-review">Decision Support</span>
+      </div>
+      <div id="safety-alerts-list" class="alerts-list">
+        <p class="muted">No active conflicts, duplicate records, or missed-dose escalations.</p>
+      </div>
+    </section>
+
+    <section class="panel role-panel" id="patient-concern-panel" hidden>
+      <div class="panel-header">
+        <h3>Health Concern for Your Doctor</h3>
+        <span class="tag tag-review">Doctor Review</span>
+      </div>
+      <p class="panel-intro">Report a condition you think you may have and describe your symptoms for your selected doctor to review. This is not a diagnosis or emergency service.</p>
+      <form id="patient-concern-form" class="stacked-form">
+        <label for="patient-condition">Disease or condition you think you may have (if known)</label>
+        <input type="text" id="patient-condition" maxlength="160" placeholder="Enter a condition, or leave blank if unsure" />
+        <label for="patient-concern">Describe your symptoms or health concern</label>
+        <textarea id="patient-concern" maxlength="1700" rows="4" required placeholder="Tell your doctor what you are experiencing..."></textarea>
+        <button type="submit" class="btn btn-primary">Send Health Report to Doctor</button>
+      </form>
+    </section>
+
+    <section class="panel role-panel" id="messages-panel" hidden>
+      <div class="panel-header">
+        <h3 id="messages-title">Private Messages</h3>
+        <span class="tag">Private chat</span>
+      </div>
+      <p class="conversation-note" id="messages-status" role="status">
+        Only you and the connected patient or doctor can access this conversation. New messages refresh automatically.
+      </p>
+      <div id="message-list" class="message-list" role="log" aria-label="Conversation messages"
+        aria-live="polite" aria-relevant="additions text"></div>
+      <form id="message-form" class="message-composer">
+        <label class="sr-only" for="message-text">Write a private message</label>
+        <textarea id="message-text" maxlength="2000" rows="2" required placeholder="Write a private message..."></textarea>
+        <button type="submit" class="btn btn-primary">Send <span aria-hidden="true">↑</span></button>
+      </form>
+    </section>
+
+    <!-- Doctor-only prescription assignment form -->
+    <section class="panel role-panel" id="prescription-form-panel" hidden>
+      <div class="panel-header">
+        <h3>Send Prescription to Patient</h3>
+        <span class="tag">Doctor Entry</span>
+      </div>
+      <form id="med-form" class="prescription-form">
+        <div class="prescription-form-grid">
+          <label class="prescription-field" for="med-name">
+            Medication name
+            <input type="text" id="med-name" maxlength="180" placeholder="e.g., Metformin 500 mg" required />
+          </label>
+          <label class="prescription-field" for="med-ingredient">
+            Active ingredient
+            <input type="text" id="med-ingredient" maxlength="180" placeholder="e.g., Metformin" required />
+          </label>
+        </div>
+
+        <fieldset class="prescription-schedule">
+          <legend>Twice-daily schedule</legend>
+          <p>Set the prescribed morning and evening times, and the number of pills for each dose.</p>
+          <div class="prescription-form-grid">
+            <label class="prescription-field" for="med-morning-time">
+              Morning dose (AM)
+              <input type="time" id="med-morning-time" min="05:00" max="11:45" step="900" required />
+            </label>
+            <label class="prescription-field" for="med-morning-pills">
+              Pills per morning dose
+              <input type="number" id="med-morning-pills" min="1" max="99" placeholder="Enter pills per dose" required />
+            </label>
+            <label class="prescription-field" for="med-evening-time">
+              Evening dose (PM)
+              <input type="time" id="med-evening-time" min="17:00" max="23:45" step="900" required />
+            </label>
+            <label class="prescription-field" for="med-evening-pills">
+              Pills per evening dose
+              <input type="number" id="med-evening-pills" min="1" max="99" placeholder="Enter pills per dose" required />
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="prescription-form-grid">
+          <label class="prescription-field" for="med-refills">
+            Pills remaining
+            <input type="number" id="med-refills" min="0" max="100000" placeholder="e.g., 30" required />
+          </label>
+          <label class="prescription-field prescription-instructions" for="med-instructions">
+            Doctor's instructions
+            <textarea id="med-instructions" maxlength="500" rows="3" required
+              placeholder="Enter the exact directions, such as before or after a meal."></textarea>
+          </label>
+        </div>
+        <p class="prescription-form-note">Enter the schedule and directions exactly as prescribed. Taken-dose reports reduce the remaining pill count by the amount set for that shift.</p>
+        <div class="prescription-form-actions">
+          <button type="submit" class="btn btn-primary">Review Prescription</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Coordinated Medication Schedule & Adherence Tracker -->
+    <section class="panel" id="schedule-panel">
+      <div class="panel-header">
+        <h3 id="medication-list-title">Coordinated Medication Schedule</h3>
+        <button type="button" id="reset-day-btn" class="btn btn-outline">Start New Day Cycle</button>
+      </div>
+      <p id="patient-medication-guidance" class="panel-intro" hidden>
+        Follow your doctor's prescription and instructions. Use the dose buttons to record each dose. Contact your doctor or pharmacist if anything is unclear; do not change a dose on your own.
+      </p>
+      <p id="caregiver-medication-guidance" class="panel-intro" hidden>
+        Use the dose buttons to report what you have observed for the selected patient. Your report is recorded with your caregiver account and shared with their connected doctor.
+      </p>
+      <div id="medication-list" class="med-cards"></div>
+    </section>
+
+    <!-- Audit & Coordination Trail (Phase 3 Auditability) -->
+    <section class="panel" id="audit-panel">
+      <div class="panel-header">
+        <h3>Immutable Coordination & Audit Log</h3>
+        <span class="tag">Phase 3 Audit Trail</span>
+      </div>
+      <ul id="audit-log" class="audit-list"></ul>
+    </section>
+
+  </main>
+
+  <div id="prescription-review-modal" class="prescription-review-backdrop" hidden aria-hidden="true">
+    <section class="prescription-review-dialog" role="dialog" aria-modal="true" tabindex="-1"
+      aria-labelledby="prescription-review-title" aria-describedby="prescription-review-description">
+      <div class="prescription-review-header">
+        <div>
+          <span class="auth-eyebrow">Review before sending</span>
+          <h2 id="prescription-review-title">Confirm prescription</h2>
+        </div>
+        <button type="button" class="auth-close" id="prescription-review-close"
+          aria-label="Close prescription review">×</button>
+      </div>
+      <p id="prescription-review-description" class="prescription-review-description">
+        Check that these details match the doctor's intended prescription before sending it to the patient.
+      </p>
+      <dl class="prescription-review-details">
+        <div><dt>Patient</dt><dd id="review-patient"></dd></div>
+        <div><dt>Medication</dt><dd id="review-medication"></dd></div>
+        <div><dt>Active ingredient</dt><dd id="review-ingredient"></dd></div>
+        <div><dt>Morning dose</dt><dd id="review-morning"></dd></div>
+        <div><dt>Evening dose</dt><dd id="review-evening"></dd></div>
+        <div><dt>Pills remaining</dt><dd id="review-stock"></dd></div>
+        <div class="review-instructions"><dt>Doctor's instructions</dt><dd id="review-instructions"></dd></div>
+      </dl>
+      <p id="prescription-review-feedback" class="prescription-review-feedback" role="alert" hidden></p>
+      <div class="prescription-review-actions">
+        <button type="button" class="btn btn-outline" id="prescription-review-cancel">Back to edit</button>
+        <button type="button" class="btn btn-primary prescription-review-confirm"
+          id="prescription-review-confirm">Done — Send to Patient</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="med%20safe.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSafe+ | Medication Care, Connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="start-page">
+
+  <!-- Animated Ambient Green & White Glows -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <!-- Low-Visibility Background Medical Tool Diagrams -->
+  <div class="bg-medical-diagrams" aria-hidden="true">
+    <!-- Stethoscope Diagram (Top Left) -->
+    <svg class="med-diagram diagram-stethoscope" viewBox="0 0 180 180" fill="none" stroke="currentColor"
+      stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M52 24v38c0 22 16 38 36 38s36-16 36-38V24" />
+      <circle cx="52" cy="22" r="5" />
+      <circle cx="124" cy="22" r="5" />
+      <path d="M88 100v24c0 18 14 32 32 32s30-13 30-30v-18" />
+      <circle cx="150" cy="96" r="14" />
+      <circle cx="150" cy="96" r="6" />
+    </svg>
+
+    <!-- Syringe Diagram (Top Right) -->
+    <svg class="med-diagram diagram-syringe" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M124 28l28 28" />
+      <path d="M138 42l-14 14" />
+      <rect x="64" y="54" width="60" height="36" rx="4" transform="rotate(-45 94 72)" />
+      <path d="M68 78l10 10M78 68l8 8M88 58l10 10" />
+      <path d="M58 108l-10 10" />
+      <path d="M48 118l-24 24" />
+    </svg>
+
+    <!-- Tonic / Syrup Bottle Diagram (Bottom Left) -->
+    <svg class="med-diagram diagram-bottle" viewBox="0 0 160 180" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="58" y="18" width="44" height="16" rx="3" />
+      <path d="M64 34v16l-18 18v84a10 10 0 0 0 10 10h48a10 10 0 0 0 10-10V68L96 50V34" />
+      <rect x="56" y="84" width="48" height="44" rx="4" />
+      <path d="M80 96v20M70 106h20" />
+      <path d="M54 140h52" stroke-dasharray="4 4" />
+    </svg>
+
+    <!-- Tablets & Capsules Diagram (Bottom Right) -->
+    <svg class="med-diagram diagram-tablets" viewBox="0 0 180 180" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="30" y="40" width="76" height="32" rx="16" transform="rotate(-28 68 56)" />
+      <line x1="60" y1="42" x2="76" y2="70" />
+      <circle cx="128" cy="64" r="22" />
+      <line x1="112" y1="56" x2="144" y2="72" />
+      <circle cx="72" cy="128" r="20" />
+      <line x1="56" y1="128" x2="88" y2="128" />
+      <rect x="112" y="106" width="44" height="44" rx="8" />
+      <circle cx="125" cy="119" r="5" />
+      <circle cx="143" cy="119" r="5" />
+      <circle cx="125" cy="137" r="5" />
+      <circle cx="143" cy="137" r="5" />
+    </svg>
+
+    <!-- ECG Heartbeat Pulse Diagram (Mid Left) -->
+    <svg class="med-diagram diagram-ecg" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="10,65 48,65 62,32 78,96 96,18 114,84 128,65 190,65" />
+    </svg>
+
+    <!-- Thermometer Diagram (Mid Right) -->
+    <svg class="med-diagram diagram-thermometer" viewBox="0 0 120 180" fill="none" stroke="currentColor"
+      stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M50 24a10 10 0 0 1 20 0v82a24 24 0 1 1-20 0V24z" />
+      <circle cx="60" cy="128" r="10" />
+      <line x1="60" y1="118" x2="60" y2="54" />
+      <path d="M74 44h10M74 60h8M74 76h10M74 92h8" />
+    </svg>
+  </div>
+
+  <header class="start-topbar">
+    <a class="brand" href="homepage.html" aria-label="MedSafe+ home">
+      <span class="brand-mark" aria-hidden="true">M<span>+</span></span>
+      <span>MedSafe<span class="brand-plus">+</span></span>
+    </a>
+    <div class="profile-corner account-actions" id="profile-corner" aria-live="polite">
+      <button type="button" class="btn btn-register" id="open-register-btn">Register new user</button>
+      <button type="button" class="btn btn-logout" id="logout-btn" disabled>Logout</button>
+      <span class="account-status" id="account-status"></span>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <section class="hero-center" aria-labelledby="main-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Medication care, connected</p>
+        <h1 class="main-heading" id="main-heading">Feel more confident about your <span>everyday care.</span></h1>
+        <p class="subtitle">
+          Keep medication plans clear, stay on top of daily routines, and make it easier for care teams to stay connected.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-login" href="#role-selection-title">Explore your portal <span aria-hidden="true">↓</span></a>
+          <span class="hero-note">A simpler way to stay in sync.</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="MedSafe+ care features">
+        <div class="hero-card-top">
+          <span class="hero-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" />
+              <path d="M8 12h2l1.2-2.5L13 15l1.2-3H16" />
+            </svg>
+          </span>
+          <span class="secure-label"><span aria-hidden="true"></span> Care, in one place</span>
+        </div>
+        <h2>Small steps. Better supported.</h2>
+        <p>Tools that help patients, clinicians, and caregivers work together around everyday medication needs.</p>
+        <ul class="feature-list">
+          <li><span aria-hidden="true">✓</span> Keep medication plans close at hand</li>
+          <li><span aria-hidden="true">✓</span> Track doses and daily routines</li>
+          <li><span aria-hidden="true">✓</span> Stay connected with your care team</li>
+        </ul>
+        <div class="hero-card-footer"><span>Designed for your care journey</span><span aria-hidden="true">✦</span></div>
+      </aside>
+    </section>
+
+    <section class="role-selection" aria-labelledby="role-selection-title" id="role-selection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your space, your way</p>
+          <h2 id="role-selection-title">Choose your portal</h2>
+        </div>
+        <p class="role-selection-intro">Select the account type you registered with to continue securely.</p>
+      </div>
+      <p id="home-feedback" class="home-feedback" role="alert" hidden></p>
+      <div class="role-cards">
+        <button type="button" class="role-card" data-login-role="patient">
+          <span class="role-card-icon patient-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5" /><path d="M5 20v-1.5a7 7 0 0 1 14 0V20" /></svg>
+          </span>
+          <strong>Patient</strong>
+          <span>View your medication plan and keep track of your daily schedule.</span>
+          <span class="role-card-action">Patient login <span aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="role-card" data-login-role="clinician">
+          <span class="role-card-icon clinician-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M16 3v4M5 7h14v12H5z" /><path d="M9 13h6M12 10v6" /></svg>
+          </span>
+          <strong>Doctor</strong>
+          <span>Review medication plans and coordinate care with your patients.</span>
+          <span class="role-card-action">Doctor login <span aria-hidden="true">→</span></span>
+        </button>
+        <button type="button" class="role-card" data-login-role="caregiver">
+          <span class="role-card-icon caregiver-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3.5 20v-1.2a5.5 5.5 0 0 1 11 0V20M15 15a4.5 4.5 0 0 1 5.5 4.4v.6" /></svg>
+          </span>
+          <strong>Caregiver</strong>
+          <span>With their approval, help a loved one track medication schedules and report doses.</span>
+          <span class="role-card-action">Caregiver login <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Your care information is for your account and your care team.</p>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="auth-modal-backdrop" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="auth-modal-head">
+        <div>
+          <span class="auth-eyebrow">Registered Member Access</span>
+          <h2 id="login-title">Login to MedSafe+</h2>
+        </div>
+        <button type="button" class="auth-close" data-close-modal="login-modal"
+          aria-label="Close login modal">×</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <label>
+          Email address
+          <input type="email" id="login-email" placeholder="name@example.com" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </label>
+        <label>
+          Login as
+          <select id="login-category" required>
+            <option value="" selected disabled>Select your role</option>
+            <option value="patient">Patient</option>
+            <option value="clinician">Doctor</option>
+            <option value="caregiver">Caregiver</option>
+          </select>
+        </label>
+        <p id="login-feedback" class="auth-feedback" role="alert"></p>
+        <button type="submit" class="btn btn-login btn-full" id="login-submit">Login →</button>
+      </form>
+
+      <p class="auth-switch">
+        New to MedSafe+?
+        <button type="button" class="auth-link" id="switch-to-register">Register your profile</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div id="register-modal" class="auth-modal-backdrop" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
+      <div class="auth-modal-head">
+        <div>
+          <span class="auth-eyebrow">Create Saved Profile</span>
+          <h2 id="register-title">Register for MedSafe+</h2>
+        </div>
+        <button type="button" class="auth-close" data-close-modal="register-modal"
+          aria-label="Close register modal">×</button>
+      </div>
+
+      <form id="register-form" class="auth-form">
+        <label>
+          Full Name
+          <input type="text" id="register-name" placeholder="e.g., Raju Kumar" required />
+        </label>
+        <label>
+          Email address
+          <input type="email" id="register-email" placeholder="name@example.com" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="register-password" autocomplete="new-password" minlength="8" required />
+        </label>
+        <label>
+          Role
+          <select id="register-category" required>
+            <option value="" selected disabled>Select your role</option>
+            <option value="patient">Patient</option>
+            <option value="clinician">Doctor</option>
+            <option value="caregiver">Caregiver</option>
+          </select>
+        </label>
+        <p id="register-feedback" class="auth-feedback" role="alert"></p>
+        <button type="submit" class="btn btn-register btn-full" id="register-submit">Register →</button>
+      </form>
+
+      <p class="auth-switch">
+        Already registered?
+        <button type="button" class="auth-link" id="switch-to-login">Login here</button>
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
